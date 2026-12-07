@@ -20,6 +20,7 @@ description: 自举式整合开发技能包。当用户执行新功能开发、�
 | `aihero-skills-main`（mattpocock/skills） | 工程实践技能集；顶层 SKILL.md 是 README，**可执行内容在仓库 skills/ 子目录**：盘问原语 `grilling`（把需求问到设计树每个分支都有结论的可复用访谈法）、`grill-with-docs`（盘问同时沉淀 GLOSSARY.md 共享语言与 ADR） | 阶段 1 需求盘问按 grilling 方法执行；本地只有 README 版时按 dependencies.md 从 GitHub 取全仓库子技能（Glob `**/skills/productivity/grilling/SKILL.md` 定位），取不到按内置盘问纪律降级 |
 | REA（mcp_rea_*） | 二进制/进程/Web 逆向与行为分析 MCP 工具族，由宿主产品提供；Web/JS 分析与页面行为验证能力均由其覆盖（Web 分析工具 + browser 实操），不再依赖 JSHOOK | ToolSearch 检索加载后经 DeferExecuteTool 调用；宿主产品未提供时按降级策略处理 |
 | `rea-main`（morluto/rea v7.0.0） | REA 官方技能仓库（MIT）；`reverse-engineer-anything` 是方法论文档（v63）：适用判据、连接恢复阶梯、证据纪律、各平台 references（native/Electron/安卓/固件）；**装技能不注册 MCP server**，工具层由宿主 mcp_rea_* 提供 | 阶段 2 执行 REA 分析前 Read 该 SKILL.md（头部判据 + 按需读 references 小节），按其对已连接 server 实际工具清单操作；安装与解包方式见 dependencies.md |
+| `craft-anything`（storytold/craft-anything） | 纯 Rust 逆向研究引擎（MIT OR Apache-2.0），311 个工具/17 个 toolset，覆盖 native、.NET、Java、Android、Apple、Electron/JS、网站、固件、抓包、数据库、游戏文件；每个工具同时是 CLI 子命令与 MCP 工具；默认净室模式只做外部观察，`--deep` 才读内部；**仓库不是 SKILL.md 技能包**，按 CLI/MCP 使用 | `craft-anything-cli commands` 按 toolset 查工具 → `craft-anything-cli mcp` 接入 MCP，或直接 `craft-anything-cli <id 连字符>` 调用；结论带置信度/覆盖范围/局限，大结果用 `core_evidence_browse` 分页；需读代码/文件/JS 源码时显式 `--deep` |
 
 依赖来源与安装细节见 [references/dependencies.md](references/dependencies.md)。
 
@@ -27,8 +28,8 @@ description: 自举式整合开发技能包。当用户执行新功能开发、�
 
 任何人拿到本技能包即可使用。首次执行时先完成依赖解析（[references/dependencies.md](references/dependencies.md)）：
 
-1. 按 dependencies.md 第 2 节的顺序探测技能根目录（`.trae-cn/skills/` → `.claude/skills/` → `.agents/skills/` → 项目 `.trae/skills/`），用 Glob 定位每个依赖的 SKILL.md 实际路径，记录到规划文档，本任务内复用。登记表必须含三列：**来源（GitHub 仓库或本地 zip 路径）、版本/校验时间、实际路径**——zip 归档与已装技能目录版本漂移时以实际路径为准并注明差异。
-2. **缺失的依赖按 dependencies.md 第 3 节从其 GitHub 主仓库安装**（superpowers → obra/superpowers；bughunter → elementalsouls/Claude-BugHunter；CLI-Anything → HKUDS/CLI-Anything；aihero → mattpocock/skills；rea → morluto/rea；skill-creator → anthropics/skills；orca → stablyai/orca 仅作参考）。安装执行优先用 skill-creator，无则按手册人工执行下载归档 → 定位技能目录 → 校验 → 放入技能根。同名目录已存在时先问用户，不擅自覆盖。
+1. 按 dependencies.md 第 2 节的顺序探测技能根目录（`.trae-cn/skills/` → `.claude/skills/` → `.agents/skills/` → 项目 `.trae/skills/`），用 Glob 定位每个依赖的 SKILL.md 实际路径，记录到规划文档，本任务内复用。craft-anything 无 SKILL.md，改为探测 `craft-anything-cli` 可执行文件并登记其路径与版本。登记表必须含三列：**来源（GitHub 仓库或本地 zip 路径）、版本/校验时间、实际路径**——zip 归档与已装技能目录版本漂移时以实际路径为准并注明差异。
+2. **缺失的依赖按 dependencies.md 第 3 节从其 GitHub 主仓库安装**（superpowers → obra/superpowers；bughunter → elementalsouls/Claude-BugHunter；CLI-Anything → HKUDS/CLI-Anything；aihero → mattpocock/skills；rea → morluto/rea；craft-anything → storytold/craft-anything；skill-creator → anthropics/skills；orca → stablyai/orca 仅作参考）。安装执行优先用 skill-creator，无则按手册人工执行下载归档 → 定位技能目录 → 校验 → 放入技能根。同名目录已存在时先问用户，不擅自覆盖。
 3. 确实装不上的依赖按 dependencies.md 第 4 节降级，并在验收报告中注明降级项。
 4. ToolSearch 加载 `mcp_rea` 工具族；当前宿主产品未提供时按降级策略处理。
 5. **能力缺口动态获取**：任务需要的能力超出依赖清单且本地没有对应技能时（如特定框架测试、文档处理、消息推送），按 dependencies.md 第 5 节的准入标准从 GitHub 检索并安装，安装后回写登记。
@@ -56,6 +57,17 @@ description: 自举式整合开发技能包。当用户执行新功能开发、�
 - **桌面程序/二进制/协议**：先 Read REA 手册 `reverse-engineer-anything/SKILL.md` 的头部判据（阶段 0 解析路径，安装来源见 dependencies.md），确认属于其适用范围后按其流程与证据纪律操作：`mcp_rea_binary_overview` 总览 → `mcp_rea_trace_feature` 追踪功能 → `mcp_rea_analyze_function` / `mcp_rea_read_function_instructions` 深挖；字符串定位用 `mcp_rea_search_strings`、`mcp_rea_find_code_for_string`；连接异常按手册 `references/connection-and-recovery.md` 的恢复阶梯处理，不盲目重试。
 - **Web 应用/JS 逻辑**：`mcp_rea_inspect_web_page`、`mcp_rea_analyze_javascript_application`、`mcp_rea_analyze_web_bundle`；页面行为验证用 Agent browser 实操（`browser_use` / TRAE-browseruse 技能）。
 - **外部软件控制**：先在 CLI-Anything per-app 目录找对应 harness（如 pm2、wiremock、obs-studio、libreoffice、comfyui、ollama 等）Read 后照做；没有时 `pip install cli-anything-hub` 后 `cli-hub install <name>`；仍没有则 Read 生成器 SKILL.md 按其流程为该软件生成 CLI。
+- **多目标证据化研究（craft-anything）**：目标为桌面程序、移动应用、游戏、网站或文件，且需要可追溯的证据链（置信度、覆盖范围、局限）时，用 craft-anything 引擎作为 REA 的补充或替代：`craft-anything-cli commands` 按 toolset 选工具 → `craft-anything-cli mcp` 接入为 MCP 工具，或直接 `craft-anything-cli <id 连字符>` 调用；默认净室模式只做外部观察，需读内部（代码/文件/JS 源码）时显式加 `--deep`；证据大结果用 `core_evidence_browse` 分页；结论登记到规划文档"解析结论"节供工程师 agent 引用。
+
+**REA 与 craft-anything 混合使用定义（阶段 2 统一路由与证据规则）**：
+
+- **定位分工**：REA = 宿主引擎 + 方法论/证据纪律层，强于单点深挖（功能追踪、函数反编译/调用链、连接恢复、Web bundle/JS）；craft-anything = 全平台广度研究引擎，强于 REA 未覆盖的目标类型（.NET/Java/Android/Apple/固件/抓包/数据库/游戏文件/文件格式）、结构化证据台账（置信度/覆盖/局限、分页、导出、跨版本比对）与净室观察。
+- **主源路由（先定主结论源）**：每个待解析子问题必须指定唯一**主结论源**，另一来源只做复核，禁止双源各出一套结论。路由顺序：① 目标类型超出 REA 覆盖或宿主无 `mcp_rea_*` → craft-anything 为主；② 目标在 REA 覆盖内且 REA 可用 → REA 为主，craft-anything 仅在需要其独有能力（证据导出/比对、净室、格式解析）时补充；③ 两者均覆盖（native/Electron/网站）→ 默认 REA 深挖为主，craft-anything 交叉验证。
+- **证据交叉验证**：影响接口/协议/数据结构/计费权限的关键结论必须双源取证（可实操验证的优先实操）；两源一致 → 采信并标"双源"；不一致 → 以可复现证据为准，仍冲突则 `core_unknown_add` 登记未决项，回阶段 1 问用户或补实验，禁止揣测。
+- **证据台账统一**：craft-anything 侧用 `core_evidence_browse` 分页、`core_evidence_export` 归档；REA 侧按手册证据纪律转写；两者结论统一登记到规划文档"解析结论"节，每条标注 `来源（REA / craft-anything / 双源）` + 置信度 + 覆盖范围 + 局限。
+- **不重复劳动**：REA 已完成的函数级深挖不再用 craft-anything 重跑；craft-anything 已产出的证据台账由 REA 直接引用；按"谁的主场谁做"选择工具，不对同一目标全量双跑。
+- **边界与降级**：craft-anything 默认净室（只做外部观察），读内部源码/二进制须显式 `--deep` 并遵守 clean-room/许可证约束；`mcp_rea_*` 缺失 → craft-anything 顶上，craft-anything 缺失 → REA + browser + 原生工具；降级项在验收报告标注。
+- **与开发阶段隔离**：阶段 2 结论只作为工程输入；craft-anything 的 `rebuild` 重建流水线不替代本技能阶段 3 的多 agent 开发与评审流程，只可取其 `check/compare` 结论作参考，不得整包覆盖项目代码。
 
 ## 阶段 3 — 开发实施
 

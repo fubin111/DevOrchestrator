@@ -57,4 +57,4 @@
 | 接口调用 | 完整请求/响应（含状态码） |
 | 数据落库 | SQL 查询输出 |
 | 外部软件 | CLI-Anything 执行记录 |
-| 二进制行为 | REA trace_feature 输出 |
+| 二进制行为 | REA trace_feature 输出；或用 craft-anything 对应 toolset 的证据记录 |

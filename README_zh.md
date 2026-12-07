@@ -18,7 +18,7 @@
               → 完备性核对（每个引用技能必有来源，未达标不得进入阶段 1）
 阶段1 需求      grilling 连续盘问 → 三段式确认单（目标/风险/收益）→ 历史问题分析
               → 衍生需求挖掘 → 融合终确认 → 基线锁定（未锁定不得开发）
-阶段2 解析      REA（二进制/协议/Web/JS）· CLI-Anything（外部软件），按需
+阶段2 解析      REA（二进制/协议/Web/JS）· craft-anything（多目标证据化研究）· CLI-Anything（外部软件），按需
 阶段3 开发      开工预检 → 分支隔离 → 逐任务（实现→两阶段评审→fix-loop→提交）
               → 整体分支终审（Critical/Important 清零）
 阶段4 漏洞      bughunter 防御性审查，按攻击面选 hunt-*，高危清零
@@ -55,6 +55,7 @@
 | deep-research | dzhng/deep-research | 开源深度调研（宿主插件缺失时的替代） |
 | anthropics/skills 文档技能 | anthropics/skills | docx/pdf/xlsx 交付文档导出（按需） |
 | REA（rea-main） | morluto/rea | 逆向方法论手册层，配合宿主 MCP 做二进制/Web 解析；未提供时自动降级 |
+| craft-anything | storytold/craft-anything | 纯 Rust 逆向研究引擎（CLI + MCP，311 工具），覆盖程序/移动端/游戏/网站/文件；无 SKILL.md，按 CLI 使用 |
 
 ## 维护
 

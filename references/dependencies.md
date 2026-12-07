@@ -12,6 +12,7 @@
 | CLI-Anything-main | https://github.com/HKUDS/CLI-Anything | 控制外部软件的 per-app CLI harness 与生成器 | 按第 3 节安装流程；补充安装 `pip install cli-anything-hub`（运行时按需） |
 | aihero-skills-main | https://github.com/mattpocock/skills | 需求盘问（grilling/grill-with-docs）+ 共享语言 GLOSSARY.md 与 ADR 沉淀；另有 to-spec/to-tickets/implement-spec 可选复用 | 按第 3 节安装流程或 `npx skills@latest add mattpocock/skills`；**常见只有 README 版**，子技能用 Glob `**/skills/productivity/grilling/SKILL.md` 定位，缺文件时取全仓库 |
 | rea-main（REA v7.0.0） | https://github.com/morluto/rea （MIT，https://rea.tools/） | REA 方法论技能：`reverse-engineer-anything`（native/Electron/安卓/固件逆向的操作手册：何时用、连接恢复阶梯、证据纪律、AgentEnv 构建）+ rea-bug-fix、rea-analysis-optimization 等辅助技能。**安装技能不注册 MCP server**——工具执行层由宿主 `mcp_rea_*` 提供，本技能是手册层 | 按第 3 节安装流程，或从仓库只取 `.agents/skills/` 子目录（仓库体量大，禁整仓库拷贝）；Claude Code 环境可 `npm i rea-agents` 装插件版（自带 rea server） |
+| craft-anything | https://github.com/storytold/craft-anything （MIT OR Apache-2.0） | 纯 Rust 逆向研究引擎 + 桌面应用 + CLI + MCP server：311 个工具（17 toolsets）覆盖 native/.NET/Java/Android/Apple/Electron-JS/网站/固件/抓包/数据库/游戏文件；每个工具既是 `craft-anything-cli <id 连字符>` 子命令又是 MCP 工具，结论带置信度/覆盖范围/局限，可证据分页（`core_evidence_browse`） | **不是 SKILL.md 技能包**（无 SKILL.md，不能放入技能根加载）：装发布页预编译 CLI，或 `cargo install --path apps/craft-anything-cli`（需 Rust 1.97+）；`craft-anything-cli doctor` 自检；运行时 `craft-anything-cli commands` 查工具、`craft-anything-cli mcp` 接入 MCP |
 | OpenBot | https://github.com/CopilotKit/OpenBot | （候选替代，已评估） | **不采用**（2026-12-02）：Tauri 桌面端 + Docker/K8s 后端的企业级「AI coworkers」独立产品，是完整平台而非可嵌入编排库；无 DAG 编排内核；引入 Docker 栈全新攻击面且与 pywebview 零 Docker 形态冲突。其任务级审批/审计思想已被 orca confirm 门禁 + store 落盘覆盖 |
 | skill-creator | https://github.com/anthropics/skills （官方仓库，技能位于 `skills/skill-creator/`） | 执行依赖安装流程（下载归档 → 定位技能目录 → 校验 → 放入技能根） | 按第 3 节安装流程（只取 `skills/skill-creator/` 子目录）；无该技能时直接按第 3 节人工执行（等效） |
 | deep-research（开源深度调研） | https://github.com/dzhng/deep-research | 深度调研 agent：多轮检索、交叉验证、产出带引用的研究报告——作为宿主 deep-research-assistant 插件的开源替代 | clone 后按其 README 运行（npm），或按第 5 节准入标准从聚合仓库检索 SKILL.md 格式的深度调研技能安装 |
@@ -35,6 +36,7 @@ MCP 工具族 `mcp_rea_*` 为 Trae 产品内置能力，用 ToolSearch 检索加
 | CLI-Anything-main | GitHub | HKUDS/CLI-Anything；装不上走软件原生 CLI 降级 |
 | aihero-skills-main | GitHub | mattpocock/skills；README 版可盘问，子技能缺时走内置盘问纪律 |
 | rea-main | GitHub | morluto/rea（MIT，安装方式见第 1 节）；无宿主 MCP 时走手册静态方法降级 |
+| craft-anything | GitHub | storytold/craft-anything（MIT/Apache-2.0）；装不上时按第 4 节降级为 REA + browser + 原生 CLI |
 | skill-creator | GitHub | anthropics/skills（`skills/skill-creator/`）；装不上时按第 3 节人工手册等效执行 |
 | deep-research | GitHub | dzhng/deep-research；装不上时降级为 WebSearch 多轮检索 + WebFetch（恒可用）；宿主 deep-research-assistant 插件存在时优先用插件 |
 
@@ -54,6 +56,7 @@ MCP 工具族 `mcp_rea_*` 为 Trae 产品内置能力，用 ToolSearch 检索加
 - CLI-Anything-main：per-app 技能在 `<root>/cli-anything-main/**/skills/cli-anything-*/SKILL.md`，生成器 Glob `**/cli-anything-generator/SKILL.md`
 - aihero-skills-main：子技能在 `<root>/skills-main/skills/<productivity|engineering>/<name>/SKILL.md`，盘问原语 Glob `**/skills/productivity/grilling/SKILL.md`；只有顶层 SKILL.md 即 README 版，需从 GitHub 取全仓库
 - rea-main：子技能在仓库 `.agents/skills/<name>/SKILL.md`，核心技能 Glob `**/.agents/skills/reverse-engineer-anything/SKILL.md`；只取该子目录安装
+- craft-anything：**不是 SKILL.md 技能目录**，用 `Get-Command craft-anything-cli`（或 `craft-anything-cli --version`）探测可执行文件位置与版本；未安装时从 releases 取预编译 CLI 包或 `cargo install --path apps/craft-anything-cli`（需 Rust 1.97+）
 
 解析结果记录到规划文档，本任务内复用，不重复探测。
 
@@ -78,6 +81,9 @@ MCP 工具族 `mcp_rea_*` 为 Trae 产品内置能力，用 ToolSearch 检索加
 | claude-bughunter | 改用通用防御性安全审查：按 OWASP 类别（SQLi/XSS/IDOR/SSRF/文件上传/越权/并发/业务逻辑/LLM 注入）逐项人工检查变更代码 |
 | CLI-Anything | 外部软件改用其原生 CLI/脚本直接控制，或安装该软件官方 CLI |
 | REA MCP | 先 Read REA 技能手册（`reverse-engineer-anything/SKILL.md` + 其 `references/connection-and-recovery.md` 恢复阶梯，来源见第 1 节）诊断连接问题；宿主确无 mcp_rea_* 引擎时，按手册的静态方法退化为字符串/导出表静态分析（二进制）+ browser 实操 + DevTools 协议（Web） |
+| craft-anything CLI | 改用 REA MCP + browser 实操覆盖同等目标（程序/网站/移动端/游戏/文件）；REA 也缺失时按 REA 手册静态方法 + 原生工具（objdump/strings/DevTools 协议）降级 |
+
+REA 与 craft-anything 互为降级备份；二者的主源路由、交叉验证与证据台账规则见 SKILL.md 阶段 2 的"REA 与 craft-anything 混合使用定义"小节。
 | 深度调研能力 | WebSearch 多轮检索 + WebFetch 逐篇阅读替代（deep-research 开源包/宿主插件均缺失时） |
 
 ## 6. 已评估不引入（防止重复调研，评估记录）

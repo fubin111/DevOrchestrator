@@ -22,7 +22,8 @@ Phase 1 Requirements grilling continuous interviews → three-part confirmation 
                     (goals/risks/benefits) → analysis of prior user questions
                     → derived-need mining → fused final confirmation → baseline lock
                     (no development before the baseline is locked)
-Phase 2 Analysis    REA (binary/protocol/Web/JS) · CLI-Anything (external software), on demand
+Phase 2 Analysis    REA (binary/protocol/Web/JS) · craft-anything (multi-target evidence
+                    research) · CLI-Anything (external software), on demand
 Phase 3 Build       preflight → branch isolation → per-task (implement → two-stage review
                     → fix-loop → commit) → whole-branch final review (Critical/Important cleared)
 Phase 4 Security    bughunter defensive review, hunt-* selected by attack surface, high-risk cleared
@@ -60,6 +61,7 @@ Throughout          one-line progress briefing per phase + interruption recovery
 | deep-research | dzhng/deep-research | Open-source deep research (fallback when the host plugin is absent) |
 | anthropics/skills document skills | anthropics/skills | docx/pdf/xlsx deliverable export (on demand) |
 | REA (rea-main) | morluto/rea | Reverse-engineering methodology manual layer, working with host MCP for binary/Web analysis; auto-degrades when absent |
+| craft-anything | storytold/craft-anything | Pure-Rust reverse-research engine (CLI + MCP, 311 tools) for programs/mobile/games/websites/files; no SKILL.md, used via CLI |
 
 ## Maintenance
 
