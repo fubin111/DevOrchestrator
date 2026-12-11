@@ -1,6 +1,6 @@
 # 依赖技能清单与安装手册
 
-本技能包开箱即用的前提依赖。阶段 0 按此解析与安装。所有 GitHub 来源均为主仓库官方地址，安装前核对许可证。
+本清单是可选能力池，不是开工前置条件。阶段 0 只按本次任务实际会调用的能力按需解析与安装（见 SKILL.md"资源纪律"）；未使用的依赖不探测、不安装、不阻断。所有 GitHub 来源均为主仓库官方地址，安装前核对许可证。
 
 ## 1. 依赖总表
 
@@ -26,7 +26,7 @@ MCP 工具族 `mcp_rea_*` 为 Trae 产品内置能力，用 ToolSearch 检索加
 
 ## 完备性保证（自举必达）
 
-本技能正文引用的每一个外部技能都必须登记来源且来源可达，阶段 0 收尾跑完备性核对（SKILL.md 步骤 6），任何一项缺失来源不得开工：
+**本次任务正文实际引用**的每一个外部技能都必须登记来源且来源可达；未使用的依赖不参与核对。阶段 0 收尾按 SKILL.md 步骤 4 核对，任何本次引用项三项皆无（未解析/装不上/无降级）不得进入阶段 1：
 
 | 依赖 | 来源类别 | 保证方式 |
 |------|----------|----------|
@@ -66,6 +66,7 @@ MCP 工具族 `mcp_rea_*` 为 Trae 产品内置能力，用 ToolSearch 检索加
 
 ## 3. 安装流程（缺哪个装哪个）
 
+0. 已存在同名技能目录且可加载时直接复用，不重复下载；单任务新增依赖 ≤2 个，装不上按第 4 节降级继续。
 1. 确定目标技能根：Trae CN 用 `<userHome>/.trae-cn/skills/`，Claude Code 用 `~/.claude/skills/`（与当前会话产品一致，不混装）。
 2. 下载来源仓库的归档（zip）或 sparse-checkout，**只取技能目录，不整仓库拷贝**。
 3. 在临时目录解压，定位含 `SKILL.md` 的技能目录（注意上表的嵌套布局），校验 frontmatter 的 `name` 与目录名一致。
@@ -82,24 +83,13 @@ MCP 工具族 `mcp_rea_*` 为 Trae 产品内置能力，用 ToolSearch 检索加
 | CLI-Anything | 外部软件改用其原生 CLI/脚本直接控制，或安装该软件官方 CLI |
 | REA MCP | 先 Read REA 技能手册（`reverse-engineer-anything/SKILL.md` + 其 `references/connection-and-recovery.md` 恢复阶梯，来源见第 1 节）诊断连接问题；宿主确无 mcp_rea_* 引擎时，按手册的静态方法退化为字符串/导出表静态分析（二进制）+ browser 实操 + DevTools 协议（Web） |
 | craft-anything CLI | 改用 REA MCP + browser 实操覆盖同等目标（程序/网站/移动端/游戏/文件）；REA 也缺失时按 REA 手册静态方法 + 原生工具（objdump/strings/DevTools 协议）降级 |
-
-REA 与 craft-anything 互为降级备份；二者的主源路由、交叉验证与证据台账规则见 SKILL.md 阶段 2 的"REA 与 craft-anything 混合使用定义"小节。
 | 深度调研能力 | WebSearch 多轮检索 + WebFetch 逐篇阅读替代（deep-research 开源包/宿主插件均缺失时） |
 
-## 6. 已评估不引入（防止重复调研，评估记录）
-
-| 候选 | GitHub 来源 | 评估结论 |
-|------|-------------|----------|
-| OpenBot | https://github.com/CopilotKit/OpenBot | 不采用（见总表：完整平台非编排库，2026-12-02） |
-| spec-kit | https://github.com/github/spec-kit | 不采用（2026-12-02）：规格驱动开发流程与 superpowers brainstorming/writing-plans 能力重叠，且其流程接管风格与本技能"主控编排"角色冲突 |
-| BMAD-method | https://github.com/bmadcode/BMAD-method | 不采用（2026-12-02）：多 agent 全流程接管框架，与本技能自身编排定位重复，引入会造成双编排层 |
-| Code-Reviewer（sanyuan0704） | https://github.com/sanyuan0704 | 不采用（2026-12-02）：P0-P3 分级评审与 superpowers requesting-code-review（code-reviewer.md 模板 + Critical/Important/Minor）重叠 |
-| planning-with-files（OthmanAdi） | https://github.com/OthmanAdi/planning-with-files | 不采用（2026-12-02）：跨上下文持久任务规划已由 plan-template（规划文档+确认单+验收记录工件链）覆盖 |
-| aihero 盘问技能 | 按内置盘问纪律替代：设计树逐分支提问（目标/场景/数据流/计费权限/兼容/验收期望），每轮 ≤4 问直到无未决分支；共享语言用项目内既有文档代替 GLOSSARY.md |
+REA 与 craft-anything 互为降级备份；二者的主源路由、交叉验证与证据台账规则见 SKILL.md 阶段 2 的"REA 与 craft-anything 混合使用定义"小节。
 
 ## 5. 能力缺口动态获取（从 GitHub 检索安装新技能）
 
-任务需要的能力超出第 1 节清单且本地无对应技能时启用，按此标准组合优化本技能包：
+仅 T2/T3 且在本地已注册技能与第 1 节已装依赖都覆盖不了时启用；与本地技能重复的候选直接跳过。按此标准组合优化本技能包：
 
 **触发示例**：特定框架测试技能、文档/表格处理、消息渠道集成、图像处理、部署发布等，本包现有依赖覆盖不了。
 
@@ -126,3 +116,14 @@ REA 与 craft-anything 互为降级备份；二者的主源路由、交叉验证
 1. 按第 3 节流程安装到技能根，Read 验证可加载
 2. 回写第 1 节总表（名称、GitHub 来源、用途、安装方式），并标注"动态新增 + 日期 + 因何任务引入"——本手册随使用持续组合优化
 3. 首次实战使用后记录效果；连续两次无效或引入问题的，从总表移除并注明原因
+
+## 6. 已评估不引入（防止重复调研，评估记录）
+
+| 候选 | GitHub 来源 | 评估结论 |
+|------|-------------|----------|
+| OpenBot | https://github.com/CopilotKit/OpenBot | 不采用（见总表：完整平台非编排库，2026-12-02） |
+| spec-kit | https://github.com/github/spec-kit | 不采用（2026-12-02）：规格驱动开发流程与 superpowers brainstorming/writing-plans 能力重叠，且其流程接管风格与本技能"主控编排"角色冲突 |
+| BMAD-method | https://github.com/bmadcode/BMAD-method | 不采用（2026-12-02）：多 agent 全流程接管框架，与本技能自身编排定位重复，引入会造成双编排层 |
+| Code-Reviewer（sanyuan0704） | https://github.com/sanyuan0704 | 不采用（2026-12-02）：P0-P3 分级评审与 superpowers requesting-code-review（code-reviewer.md 模板 + Critical/Important/Minor）重叠 |
+| planning-with-files（OthmanAdi） | https://github.com/OthmanAdi/planning-with-files | 不采用（2026-12-02）：跨上下文持久任务规划已由 plan-template（规划文档+确认单+验收记录工件链）覆盖 |
+| aihero 盘问技能 | 按内置盘问纪律替代：设计树逐分支提问（目标/场景/数据流/计费权限/兼容/验收期望），每轮 ≤4 问直到无未决分支；共享语言用项目内既有文档代替 GLOSSARY.md |

@@ -1,6 +1,6 @@
 # dev-orchestrator — Self-Bootstrapping Development Orchestration Skill Pack
 
-A ready-to-use development task orchestration skill pack. On any machine, the first run automatically resolves dependencies (installs missing ones from GitHub, degrades gracefully when installation fails), then delivers through a closed loop: "requirement grilling → three-part confirmation → research & planning → multi-agent parallel development → vulnerability detection → real-flow acceptance." Not for pure Q&A, queries, or tasks with no code changes.
+A ready-to-use development task orchestration skill pack. On any machine, it first tiers the task (T0-T3), resolves dependencies on demand (installs only what the task actually needs, degrades gracefully when installation fails), then delivers through a closed loop: "requirement confirmation → research & planning (by tier) → development → vulnerability detection → real-flow acceptance." Not for pure Q&A, queries, or tasks with no code changes.
 
 ## Quick Start
 
@@ -9,23 +9,24 @@ A ready-to-use development task orchestration skill pack. On any machine, the fi
    - Claude Code: `~/.claude/skills/`
    - Project level: `<workspace>/.trae/skills/`
 2. Tell the agent "develop feature X" (or type `/dev-orchestrator`) to trigger; the skill automatically enters Phase 0 bootstrap.
-3. On first run, confirm dependency installation and git commit authorization when prompted.
+3. Confirm dependency installation (only when needed) and git commit authorization; T0/T1 tasks never trigger GitHub installs.
 
 ## Closed-Loop Pipeline Overview
 
 ```
-Phase 0 Bootstrap   Dependency resolution (source/version/path registry) → install missing
-                    → graceful degradation → dynamic skill acquisition
-                    → completeness gate (every referenced skill must have a registered
-                      source; otherwise Phase 1 is blocked)
-Phase 1 Requirements grilling continuous interviews → three-part confirmation sheet
-                    (goals/risks/benefits) → analysis of prior user questions
-                    → derived-need mining → fused final confirmation → baseline lock
-                    (no development before the baseline is locked)
+Tiering             Classify T0-T3 first (file count / cross-stack / billing-auth-migration /
+                    reverse-engineering risk); the tier decides the budget
+Phase 0 Deps        Resolve only what this task uses (source/version/path registry)
+                    → install only if missing (max 2) → degrade gracefully
+                    → local equivalent skills first; unused deps are never probed or installed
+Phase 1 Requirements T0: one-line restatement; T1: max 2 questions + compact confirmation;
+                    T2/T3: grilling interviews → three-part confirmation sheet
+                    → prior-question analysis → derived-need mining → baseline lock
 Phase 2 Analysis    REA (binary/protocol/Web/JS) · craft-anything (multi-target evidence
                     research) · CLI-Anything (external software), on demand
-Phase 3 Build       preflight → branch isolation → per-task (implement → two-stage review
-                    → fix-loop → commit) → whole-branch final review (Critical/Important cleared)
+Phase 3 Build       T0: main control implements directly; T1: one agent + one review;
+                    T2/T3: preflight → branch isolation → per-task (implement → two-stage review
+                    → fix-loop → commit) → whole-branch final review
 Phase 4 Security    bughunter defensive review, hunt-* selected by attack surface, high-risk cleared
 Phase 5 Acceptance  build/static gates → real-flow acceptance (browser interaction / real HTTP /
                     real driver) → FAIL bounce loop (max 3 rounds) → branch finish → report
@@ -48,7 +49,7 @@ Throughout          one-line progress briefing per phase + interruption recovery
 | `references/retrospective-audit.md` | Retrospective audit mode: full-pipeline audit of completed tasks against this loop |
 | `references/desktop-python-attack-surface.md` | pywebview desktop attack surface checklist (subprocess / path traversal / concurrency / secrets) |
 
-## Dependency Skills (auto-resolved & installed in Phase 0, see dependencies.md)
+## Dependency Skills (resolved on demand in Phase 0 — only what the task uses, see dependencies.md)
 
 | Dependency | Source | Purpose |
 |------------|--------|---------|
